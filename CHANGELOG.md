@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-*
+* Listing of the Instagram posts mirrored by budy, for the homepage of the storefront - [#232](https://github.com/hivesolutions/ustore-neo/issues/232)
 
 ### Changed
 

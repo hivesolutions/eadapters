@@ -111,6 +111,13 @@ class BudyAdapter(base.BaseAdapter):
         store = models.BDStore.wrap(store)
         return store
 
+    def list_instagram_posts(self, *args, **kwargs):
+        api = self._get_api()
+        self._normalize(kwargs)
+        instagram_posts = api.list_instagram_posts(*args, **kwargs)
+        instagram_posts = models.BDInstagramPost.wrap(instagram_posts)
+        return instagram_posts
+
     def list_products(self, *args, **kwargs):
         api = self._get_api()
         self._normalize(kwargs)

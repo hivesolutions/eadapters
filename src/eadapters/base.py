@@ -59,6 +59,9 @@ class BaseAdapter(object):
     def get_store(self, id, *args, **kwargs):
         raise appier.NotImplementedError()
 
+    def list_instagram_posts(self, *args, **kwargs):
+        raise appier.NotImplementedError()
+
     def list_products(self, *args, **kwargs):
         raise appier.NotImplementedError()
 

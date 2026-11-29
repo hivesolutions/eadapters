@@ -19,6 +19,7 @@ from . import credit
 from . import currency
 from . import graphic
 from . import group
+from . import instagram_post
 from . import mbway
 from . import _return
 from . import order
@@ -56,6 +57,7 @@ from .credit import ECredit
 from .currency import ECurrency
 from .graphic import EGraphic
 from .group import EGroup
+from .instagram_post import EInstagramPost
 from .mbway import EMBWay
 from .merchant import EMerchant
 from ._return import EReturn
