@@ -13,6 +13,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+*
+
+### Fixed
+
+*
+
+## [0.4.8] - 2026-12-09
+
+### Changed
+
 * Python release candidate dropped from the CI, as the latest pytest fails on its image
 
 ### Fixed
