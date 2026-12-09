@@ -105,6 +105,7 @@ class BudyAdapter(base.BaseAdapter):
         stores = models.BDStore.wrap(stores)
         return stores
 
+    @models.bd_common.handle_not_found
     def get_store(self, id, *args, **kwargs):
         api = self._get_api()
         store = api.get_store(id)
@@ -118,6 +119,7 @@ class BudyAdapter(base.BaseAdapter):
         products = models.BDProduct.wrap(products)
         return products
 
+    @models.bd_common.handle_not_found
     def get_product(self, id, *args, **kwargs):
         api = self._get_api()
         product = api.get_product(id)
@@ -158,12 +160,14 @@ class BudyAdapter(base.BaseAdapter):
         sections = models.BDSection.wrap(sections)
         return sections
 
+    @models.bd_common.handle_not_found
     def get_section(self, id, *args, **kwargs):
         api = self._get_api()
         section = api.get_section(id)
         section = models.BDSection.wrap(section)
         return section
 
+    @models.bd_common.handle_not_found
     def slug_section(self, slug, *args, **kwargs):
         api = self._get_api()
         section = api.slug_section(slug)
@@ -176,12 +180,14 @@ class BudyAdapter(base.BaseAdapter):
         brands = models.BDBrand.wrap(brands)
         return brands
 
+    @models.bd_common.handle_not_found
     def get_brand(self, id, *args, **kwargs):
         api = self._get_api()
         brand = api.get_brand(id)
         brand = models.BDBrand.wrap(brand)
         return brand
 
+    @models.bd_common.handle_not_found
     def slug_brand(self, slug, *args, **kwargs):
         api = self._get_api()
         brand = api.slug_brand(slug)
@@ -194,12 +200,14 @@ class BudyAdapter(base.BaseAdapter):
         seasons = models.BDSeason.wrap(seasons)
         return seasons
 
+    @models.bd_common.handle_not_found
     def get_season(self, id, *args, **kwargs):
         api = self._get_api()
         season = api.get_season(id)
         season = models.BDSeason.wrap(season)
         return season
 
+    @models.bd_common.handle_not_found
     def slug_season(self, slug, *args, **kwargs):
         api = self._get_api()
         season = api.slug_season(slug)
@@ -212,12 +220,14 @@ class BudyAdapter(base.BaseAdapter):
         categories = models.BDCategory.wrap(categories)
         return categories
 
+    @models.bd_common.handle_not_found
     def get_category(self, id, *args, **kwargs):
         api = self._get_api()
         category = api.get_category(id)
         category = models.BDCategory.wrap(category)
         return category
 
+    @models.bd_common.handle_not_found
     def slug_category(self, slug, *args, **kwargs):
         api = self._get_api()
         category = api.slug_category(slug)
@@ -230,12 +240,14 @@ class BudyAdapter(base.BaseAdapter):
         collections = models.BDCollection.wrap(collections)
         return collections
 
+    @models.bd_common.handle_not_found
     def get_collection(self, id, *args, **kwargs):
         api = self._get_api()
         collection = api.get_collection(id)
         collection = models.BDCollection.wrap(collection)
         return collection
 
+    @models.bd_common.handle_not_found
     def slug_collection(self, slug, *args, **kwargs):
         api = self._get_api()
         collection = api.slug_collection(slug)
@@ -248,12 +260,14 @@ class BudyAdapter(base.BaseAdapter):
         colors = models.BDColor.wrap(colors)
         return colors
 
+    @models.bd_common.handle_not_found
     def get_color(self, id, *args, **kwargs):
         api = self._get_api()
         color = api.get_color(id)
         color = models.BDColor.wrap(color)
         return color
 
+    @models.bd_common.handle_not_found
     def slug_color(self, slug, *args, **kwargs):
         api = self._get_api()
         color = api.slug_color(slug)

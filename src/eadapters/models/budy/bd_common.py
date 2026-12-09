@@ -66,6 +66,17 @@ class BDCommon(object):
         return value
 
 
+def handle_not_found(function):
+    def decorator(*args, **kwargs):
+        try:
+            return function(*args, **kwargs)
+        except appier.HTTPError as error:
+            _handle_not_found(error)
+            raise error
+
+    return decorator
+
+
 def handle_error(function, fallback=None, code=400, encoding="utf-8"):
     def decorator(*args, **kwargs):
         try:
@@ -74,6 +85,30 @@ def handle_error(function, fallback=None, code=400, encoding="utf-8"):
             _handle_error(error, fallback=fallback, code=code, encoding=encoding)
 
     return decorator
+
+
+def _handle_not_found(error):
+    # only the error of budy itself saying that the entity does
+    # not exist is converted, any other error (eg: a proxy that
+    # is not able to reach budy) is kept as it's a real failure
+    if not error.code == 404:
+        return
+
+    # reads the body of the error as JSON, notice that a body that
+    # is not valid UTF-8 (eg: the page of a proxy) is not from budy
+    try:
+        data_j = error.read_json()
+    except UnicodeDecodeError:
+        return
+    if not isinstance(data_j, dict):
+        return
+    if not data_j.get("name", None) == "NotFoundError":
+        return
+
+    # raises the not found error with the message sent by budy, as
+    # the entity not existing is an error of the request (client)
+    message = data_j.get("message", None) or "Not found"
+    raise appier.NotFoundError(message=message)
 
 
 def _handle_error(error, fallback=None, code=400, encoding="utf-8"):

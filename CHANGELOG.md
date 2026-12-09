@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-*
+* Products, sections, brands, seasons, categories, collections, colors and stores that do not exist in Budy raising a request error instead of not found
 
 ## [0.4.7] - 2026-10-14
 
