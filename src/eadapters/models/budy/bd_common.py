@@ -93,7 +93,13 @@ def _handle_not_found(error):
     # is not able to reach budy) is kept as it's a real failure
     if not error.code == 404:
         return
-    data_j = error.read_json()
+
+    # reads the body of the error as JSON, notice that a body that
+    # is not valid UTF-8 (eg: the page of a proxy) is not from budy
+    try:
+        data_j = error.read_json()
+    except UnicodeDecodeError:
+        return
     if not isinstance(data_j, dict):
         return
     if not data_j.get("name", None) == "NotFoundError":

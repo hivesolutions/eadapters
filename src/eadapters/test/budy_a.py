@@ -24,6 +24,7 @@ class BudyAdapterTest(unittest.TestCase):
             b'{"name": "NotFoundError", "message": "Product not found", "code": 404}',
         )
         gateway = self._http_error(404, b"<html><body>404 page not found</body></html>")
+        encoded = self._http_error(404, b"<html><body>caf\xe9</body></html>")
         other = self._http_error(
             404, b'{"name": "OperationalError", "message": "Missing", "code": 404}'
         )
@@ -37,7 +38,7 @@ class BudyAdapterTest(unittest.TestCase):
             sku="R1001",
             supplier_code=None,
         )
-        results = [product, not_found, gateway, other, failure]
+        results = [product, not_found, gateway, encoded, other, failure]
 
         def get_product(id):
             result = results.pop(0)
@@ -69,10 +70,16 @@ class BudyAdapterTest(unittest.TestCase):
             adapter.get_product(4)
 
         self.assertEqual(context.exception.code, 404)
-        self.assertEqual(context.exception, other)
+        self.assertEqual(context.exception, encoded)
 
         with self.assertRaises(appier.HTTPError) as context:
             adapter.get_product(5)
+
+        self.assertEqual(context.exception.code, 404)
+        self.assertEqual(context.exception, other)
+
+        with self.assertRaises(appier.HTTPError) as context:
+            adapter.get_product(6)
 
         self.assertEqual(context.exception.code, 500)
         self.assertEqual(context.exception, failure)
